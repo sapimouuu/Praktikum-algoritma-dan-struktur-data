@@ -1,18 +1,17 @@
+#include <iostream>
+#include <iomanip>
 #include "circle.h"
-#include <cmath>
 
-double distance(const Circle *c, const Point *p) {
-    double dx = p->x - c->centre.x;
-    double dy = p->y - c->centre.y;
-    return std::sqrt(dx * dx + dy * dy);
-}
+int main() {
+    double cx, cy, r, px, py;
+    while (std::cin >> cx >> cy >> r >> px >> py) {
+        Point p = {px, py};
+        Circle c = {{cx, cy}, r};
+        double d = distance(&c, &p);
+        std::string result = CheckPointInCircle(d - r);
 
-std::string CheckPointInCircle(double dist, double r) {
-    if (std::abs(dist) < EPSILON) {
-        return "On Circle";
-    } else if (dist < 0) {
-        return "Inside";
-    } else {
-        return "Outside";
+        std::cout << result << std::endl;
     }
+
+    return 0;
 }
